@@ -1,16 +1,16 @@
 export default function Header() {
   
     return (
-        <nav class="navbar">
+        <nav className="navbar">
             <a href="#">WhatTheFork</a>
 
-            <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
+            <button className="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                <span className="bar"></span>
+                <span className="bar"></span>
+                <span className="bar"></span>
             </button>
 
-            <ul class="nav-links">
+            <ul className="nav-links">
                 <li><a href="#">Home</a></li>
                 <li><a href="#">Saved</a></li>
                 <li><a href="#">Surprise</a></li>
