@@ -1,5 +1,5 @@
 import { useState } from 'react'; 
-
+import { Link } from 'react-router-dom';
 /* 
     EASTER EGG:
     I HOPE we don't have this next semester please. React useStates, useEffect are all super complicated to use.
@@ -13,9 +13,10 @@ export default function Header() {
 
     return (
         <nav className="navbar">
-            <a href="#">WhatTheFork</a>
+            <Link to='/'>WhatTheFork</Link>
 
-            <button className={`hamburger ${isOpen ? 'active' : ''}`}
+            <button 
+             className={`hamburger ${isOpen ? 'active' : ''}`}
              onClick={toggleMenu}
              aria-label="Toggle navigation" aria-expanded="false">
                 <span className="bar"></span>
@@ -24,9 +25,9 @@ export default function Header() {
             </button>
 
             <ul className={`nav-links ${isOpen ? 'active' : ''}`}>
-                <li><a href="#" onClick={() => setIsOpen(false)}>Home</a></li>
-                <li><a href="#" onClick={() => setIsOpen(false)}>Saved</a></li>
-                <li><a href="#" onClick={() => setIsOpen(false)}>Surprise</a></li>
+                <li><Link to='/' onClick={() => setIsOpen(false)}>Home</Link></li>
+                <li><Link to='/saved' onClick={() => setIsOpen(false)}>Saved</Link></li>
+                <li><Link to='/surprise' onClick={() => setIsOpen(false)}>Surprise</Link></li>
             </ul>
         </nav>
     );

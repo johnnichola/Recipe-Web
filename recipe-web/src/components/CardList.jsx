@@ -2,6 +2,7 @@ import Card from './Card';
 
 export default function CardList(prop)
 {
+    console.log("Prop: " + prop);
     return(
         <div className="food-list">
             {prop.items.map((item, index) => (

@@ -1,8 +1,12 @@
 import { useState, useEffect } from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import './App.css';
 import Header from './components/Header';
 import InputField from './components/InputField';
 import CardList from './components/CardList.jsx';
+import Home from './pages/Home.jsx';
+import Saved from './pages/Saved.jsx';
+import Surprise from './pages/Surprise.jsx';
 
 const SAVED_FOOD_KEY = "SAVED-FOODS";
 
@@ -27,6 +31,25 @@ const foodItems =
 ];
 
 function App() {
+
+  // localStorage.removeItem(SAVED_FOOD_KEY);
+  const [savedIds, setSavedIds] = useState(() => 
+  {
+    const existing = localStorage.getItem(SAVED_FOOD_KEY);
+    return existing ? JSON.parse(existing).map(Number) : [];
+  });
+  const saveFoodId = (foodId) => 
+  {
+    const numericId = Number(foodId);
+    if(savedIds.includes(numericId)) return savedIds;
+
+    const updatedIds = [...savedIds, numericId];
+    setSavedIds(updatedIds);
+    localStorage.setItem(SAVED_FOOD_KEY, JSON.stringify(updatedIds));
+    
+    return updatedIds;
+  }
+
 
   const [meals, setMeals] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -68,9 +91,8 @@ function App() {
 
   const handleSave =(selectedMeal) => 
   {
-    const id = selectedMeal.id;
-    localStorage.setItem(SAVED_FOOD_KEY, id);
-    console.log('Saved Meal: ', id);
+    const currentList = saveFoodId(selectedMeal.id);
+    console.log('Saved Meals: ', currentList);
   }
 
   if(loading)
@@ -81,8 +103,12 @@ function App() {
       <Header />
       <InputField />
 
-      <h2>Featured Recipes: </h2>
-      <CardList items={meals} onSave={handleSave} />
+      <Routes>
+        <Route path='/' element={<Home meals={meals} onSave={handleSave}/> } />
+        <Route path='/saved' element={<Saved meals={savedIds} /> } />
+        <Route path='/surprise' element={<Surprise onSave={handleSave}/> } />
+        <Route path="*" element={<Navigate to="/" />} />
+      </Routes>
     </>
   )
 }
