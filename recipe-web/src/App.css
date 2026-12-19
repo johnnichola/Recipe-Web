@@ -112,6 +112,13 @@ nav a
   font-weight: 600;
 }
 
+.food-list
+{
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
 .save-btn
 {
   align-self: flex-end;
