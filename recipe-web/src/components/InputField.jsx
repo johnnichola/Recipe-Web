@@ -1,9 +1,32 @@
-export default function InputField()
+import { useState } from 'react';
+/*
+    Sir Geremy, you are right. This is a boss fight. I almost died.
+*/
+export default function InputField(prop)
 {
+
+    const [query, setQuery] = useState('');
+    const handleSubmit = (e) => 
+    {
+        e.preventDefault();
+        prop.onSearch(query);
+    };
+
     return(
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%', height: '40px'}}>
-            <input type="text" placeholder="Search recipes..." style={{ width: '80%', height: '100%', borderRadius: '10px' }}/>
-            <button style={{ width: '20%', height: '100%' }}>Search</button>
-        </div>
+         <form
+            className="search-field"
+            onSubmit={handleSubmit}>
+                <div className="inner-form">
+                    <input
+                        type="text"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                        placeholder="Search recipes..." />
+
+                    <button>
+                        Search
+                    </button>
+                </div>
+        </form>
     )
 }
