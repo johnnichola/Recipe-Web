@@ -1,7 +1,17 @@
+import { useNavigate } from 'react-router-dom';
+
 export default function Card(prop)
 {
+    const navigate = useNavigate();
+    const handleCardClick = () => navigate('/focus', {state: {mealId: prop.id }});
+    const handleSaveClick = (e) => 
+    {
+        e.stopPropagation();
+        prop.onSave();
+    }
+
     return(
-        <div className="food-card" style={{ backgroundColor: prop.backgroundColor }}>
+        <div className="food-card" style={{ backgroundColor: prop.backgroundColor, cursor: 'pointer' }} onClick={handleCardClick}>
             <img src={prop.image} alt={prop.name} className="food-img" />
 
             <div className="food-info">
@@ -12,7 +22,7 @@ export default function Card(prop)
                 <p className="food-category">{prop.category}</p>
             </div>
 
-            <button className="save-btn" onClick={prop.onSave}>Save</button>
+            <button className="save-btn" onClick={handleSaveClick}>Save</button>
         </div>
     );
 }

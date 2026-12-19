@@ -7,6 +7,7 @@ import CardList from './components/CardList.jsx';
 import Home from './pages/Home.jsx';
 import Saved from './pages/Saved.jsx';
 import Surprise from './pages/Surprise.jsx';
+import Focus from './pages/Focus.jsx';
 
 const SAVED_FOOD_KEY = "SAVED-FOODS";
 
@@ -107,6 +108,7 @@ function App() {
         <Route path='/' element={<Home meals={meals} onSave={handleSave}/> } />
         <Route path='/saved' element={<Saved meals={savedIds} /> } />
         <Route path='/surprise' element={<Surprise onSave={handleSave}/> } />
+        <Route path='/focus' element={<Focus onSave={handleSave} />} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </>

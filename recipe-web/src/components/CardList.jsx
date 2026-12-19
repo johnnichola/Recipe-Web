@@ -8,6 +8,7 @@ export default function CardList(prop)
             {prop.items.map((item, index) => (
                 <Card
                     key={item.id || index}
+                    id={item.id}
                     backgroundColor={item.backgroundColor}
                     image={item.image}
                     name={item.name}
