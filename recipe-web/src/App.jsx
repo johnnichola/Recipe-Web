@@ -59,12 +59,16 @@ function App() {
 
   const saveFoodId = (foodId) => {
     const numericId = Number(foodId);
-    if (savedIds.includes(numericId)) return savedIds;
+    if (savedIds.includes(numericId))
+    {
+      alert("Already Saved Meal");
+      return savedIds;
+    } 
 
     const updatedIds = [...savedIds, numericId];
     setSavedIds(updatedIds);
     localStorage.setItem(SAVED_FOOD_KEY, JSON.stringify(updatedIds));
-
+    alert("Saved Meal");
     return updatedIds;
   };
 
