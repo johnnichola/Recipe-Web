@@ -1,16 +1,22 @@
-# React + Vite
+# What The Fork Recipe Database
+ 
+**WhatTheFork** is a responsive React web application that can serve as food exploration for users
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+---
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Random Meal Discovery:** This feature fetches 5 random recipes from TheMealDB API. You can access them through **Home** and **Surprise** page
+- **Live Recipe Search:** Search meals by keyword from any page using the top search bar
+- **Surprise Me Page:** If you are not decided on what to look for, you can choose this option to find out different food from different cultures!
+- **Responsive Navigation:** Desktop-first header navigation that can be collapse into an accessible mobile hamburger menu
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Used
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- **Frontend Framework:** React (with hooks: `useState`, `useEffect`, `useNavigation`, `useLocation`)
+- **Routing:** React Router DOM
+- **Styling:** CSS Grid, Flexbox, Media Queries
+- **External API:** [TheMealDB Free JSON API](https://themealdb.com)
+- **Storage:** Browser `localStorage`
